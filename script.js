@@ -1,3 +1,13 @@
+// click to initiate sound
+
+document.body.addEventListener("click", () => {
+    Tone.start();
+});
+
+let notes = Tone.Frequency("C3").harmonize([0, 4, 7, 12, 16, 19, 24]);
+let polySynth = new Tone.PolySynth(Tone.Synth).toDestination();
+
+
 function updateClock() {
 
     let now = new Date();
@@ -6,8 +16,8 @@ function updateClock() {
     let minute = now.getMinutes().toString().padStart(2, '0');
     let second = now.getSeconds().toString().padStart(2, '0');
 
-    console.log(hour[0]);
-    console.log(hour[1]);
+    // console.log(hour[0]);
+    // console.log(hour[1]);
 
     // set clock
 
@@ -28,6 +38,11 @@ function updateClock() {
 
     let second1 = document.querySelector("#second1");
     second1.style.transform = "translateY(calc(-" + second[1] + "*var(--slot-size)))";
+
+    if (Tone.context.state === "running") {
+        let randomNote = notes[Math.floor(Math.random() * notes.length)];
+        polySynth.triggerAttackRelease(randomNote, "1m");
+    }
 
     setTimeout(updateClock, 1000);
 }
